@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: autoclean-benefits-preview
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_start.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: AUTOCLEAN_MODE
+        value: preview
